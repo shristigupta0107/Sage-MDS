@@ -6,11 +6,23 @@
 
 **Beyond Traditional Summarization — Towards Intelligent, Collaborative AI.**
 
-\<p>   \<img src="[https://img.shields.io/badge/Python-3.11-blue?logo=python](https://img.shields.io/badge/Python-3.11-blue?logo=python)" />   \<img src="[https://img.shields.io/badge/PyTorch-Deep%20Learning-ee4c2c?logo=pytorch](https://img.shields.io/badge/PyTorch-Deep%20Learning-ee4c2c?logo=pytorch)" />   \<img src="[https://img.shields.io/badge/NLP-Transformers-orange](https://img.shields.io/badge/NLP-Transformers-orange)" />   \<img src="[https://img.shields.io/badge/Status-Under%20Development-yellow](https://img.shields.io/badge/Status-Under%20Development-yellow)" />   \<img src="[https://img.shields.io/badge/License-MIT-green](https://img.shields.io/badge/License-MIT-green)" /> \</p>
+<div align="center">
 
----
+# 🧠 SAGE-MDS
 
-\</div>
+### Multi-Agent System for Intelligent Multi-Document Summarization
+
+**Beyond Traditional Summarization — Towards Intelligent, Collaborative AI.**
+
+<br>
+
+<img src="https://img.shields.io/badge/Python-3.11-blue?logo=python" />
+<img src="https://img.shields.io/badge/PyTorch-Deep%20Learning-ee4c2c?logo=pytorch" />
+<img src="https://img.shields.io/badge/NLP-Transformers-orange" />
+<img src="https://img.shields.io/badge/Status-Under%20Development-yellow" />
+<img src="https://img.shields.io/badge/License-MIT-green" />
+
+</div>
 
 ## 🌟 About The Project
 
@@ -241,24 +253,6 @@ These dimensions also form the basis of the experimental shared reward mechanism
 - Scalable multi-document processing.
 
 ---
-
-## 👩‍💻 Project Author
-
-\<div align="center">
-
-### Shristi Gupta
-
-**B.Tech | Artificial Intelligence & Machine Learning**
-
-Sagar Institute of Research and Technology (SIRT), Bhopal
-
-
-
-\</div>
-
----
-
-\<div align="center">
 
 ### 💡 Building Intelligent Systems, One Agent at a Time.
 
