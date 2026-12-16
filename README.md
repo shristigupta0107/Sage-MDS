@@ -1,11 +1,3 @@
-\<div align="center">
-
-# 🧠 SAGE-MDS
-
-### Multi-Agent System for Intelligent Multi-Document Summarization
-
-**Beyond Traditional Summarization — Towards Intelligent, Collaborative AI.**
-
 <div align="center">
 
 # 🧠 SAGE-MDS
@@ -16,13 +8,17 @@
 
 <br>
 
+<p>
 <img src="https://img.shields.io/badge/Python-3.11-blue?logo=python" />
 <img src="https://img.shields.io/badge/PyTorch-Deep%20Learning-ee4c2c?logo=pytorch" />
 <img src="https://img.shields.io/badge/NLP-Transformers-orange" />
 <img src="https://img.shields.io/badge/Status-Under%20Development-yellow" />
 <img src="https://img.shields.io/badge/License-MIT-green" />
+</p>
 
 </div>
+
+---
 
 ## 🌟 About The Project
 
