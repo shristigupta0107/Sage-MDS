@@ -1,0 +1,43 @@
+
+# ==========================================
+# SAGE-MDS - Main Configuration
+# ==========================================
+
+project:
+  name: "SAGE-MDS"
+  full_name: "Multi-Agent Reinforcement Learning Driven Multi-Document Summarization"
+  version: "1.0.0"
+  description: "A three-agent framework for multi-document abstractive summarization"
+
+paths:
+  root: "D:/SAGE-MDS"
+  data_dir: "data"
+  raw_data_dir: "data/raw"
+  processed_data_dir: "data/processed"
+  intermediate_data_dir: "data/intermediate"
+  checkpoints_dir: "checkpoints"
+  results_dir: "results"
+  logs_dir: "outputs/logs"
+
+dataset:
+  primary: "multi_news"
+  secondary: "cnn_dailymail"
+  max_documents: 10
+  max_source_length: 2048
+  max_target_length: 256
+
+hardware:
+  device: "auto"
+  use_cuda: true
+  mixed_precision: true
+  num_workers: 0
+  pin_memory: true
+
+reproducibility:
+  seed: 42
+  deterministic: true
+
+logging:
+  level: "INFO"
+  save_logs: true
+  log_file: "outputs/logs/sage_mds.log"

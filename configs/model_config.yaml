@@ -1,0 +1,102 @@
+# ==========================================
+# SAGE-MDS - Model Configuration
+# ==========================================
+
+# ------------------------------------------
+# Agent 1: Hamilton Packing Agent
+# ------------------------------------------
+
+agent1:
+  name: "Hamilton Packing Agent"
+
+  encoder:
+    model_name: "bert-base-uncased"
+    embedding_dimension: 768
+    max_sequence_length: 512
+    freeze_encoder: false
+
+  sentence_selection:
+    top_k: 20
+    min_sentences: 5
+    max_sentences: 50
+    use_salience_scoring: true
+
+  packing:
+    target_compression_ratio: 4.0
+    use_coverage_penalty: true
+    use_redundancy_penalty: true
+
+  policy:
+    architecture: "actor_critic"
+    hidden_dimension: 256
+    dropout: 0.1
+
+
+# ------------------------------------------
+# Agent 2: Cross-Document Aggregation Agent
+# ------------------------------------------
+
+agent2:
+  name: "Cross-Document Aggregation Agent"
+
+  attention:
+    hidden_dimension: 768
+    num_attention_heads: 8
+    num_layers: 2
+    dropout: 0.1
+
+  positional_encoding:
+    type: "pd_rope"
+    enabled: true
+
+  entity_alignment:
+    enabled: true
+    similarity_threshold: 0.75
+
+  contradiction_detection:
+    enabled: true
+    confidence_threshold: 0.70
+
+  aggregation:
+    use_cross_document_attention: true
+    preserve_document_order: true
+
+
+# ------------------------------------------
+# Agent 3: Faithful Generator Agent
+# ------------------------------------------
+
+agent3:
+  name: "Faithful Generator Agent"
+
+  model:
+    architecture: "bart"
+    bart_model_name: "facebook/bart-base"
+    pegasus_model_name: "google/pegasus-cnn_dailymail"
+    default_model: "facebook/bart-base"
+
+  encoder:
+    max_input_length: 1024
+
+  decoder:
+    max_output_length: 256
+    min_output_length: 50
+    num_beams: 4
+    length_penalty: 2.0
+    early_stopping: true
+
+  self_healing:
+    enabled: true
+    reward_threshold: 0.5
+    max_retries: 3
+
+
+# ------------------------------------------
+# Shared Model Settings
+# ------------------------------------------
+
+shared:
+  pretrained_weights: true
+  use_gradient_checkpointing: true
+  use_mixed_precision: true
+  dropout: 0.1

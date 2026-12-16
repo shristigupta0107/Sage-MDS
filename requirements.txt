@@ -1,0 +1,41 @@
+# Data Processing
+numpy
+pandas
+scipy
+
+# Machine Learning
+scikit-learn
+
+# NLP
+nltk
+spacy
+sentencepiece
+
+# Hugging Face
+transformers
+datasets
+tokenizers
+evaluate
+accelerate
+safetensors
+
+# Evaluation
+rouge-score
+bert-score
+
+# Configuration
+PyYAML
+
+# Visualization
+matplotlib
+plotly
+
+# Progress Monitoring
+tqdm
+# tensorboard
+
+# Testing
+pytest
+
+# Utilities
+joblib

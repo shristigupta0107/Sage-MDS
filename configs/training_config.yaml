@@ -1,0 +1,171 @@
+# ==========================================
+# SAGE-MDS - Training Configuration
+# ==========================================
+
+project:
+  name: "SAGE-MDS"
+  experiment_name: "three_agent_training"
+  output_dir: "outputs"
+
+# ------------------------------------------
+# Training Mode
+# ------------------------------------------
+
+training:
+  mode: "supervised_then_rl"
+
+  run_pretraining: true
+  run_supervised_training: true
+  run_rl_training: true
+
+  seed: 42
+  device: "auto"
+
+# ------------------------------------------
+# Dataset Settings
+# ------------------------------------------
+
+dataset:
+  train_split: "train"
+  validation_split: "validation"
+  test_split: "test"
+
+  primary_dataset: "multi_news"
+  secondary_dataset: "cnn_dailymail"
+
+  max_train_samples: null
+  max_validation_samples: null
+
+# ------------------------------------------
+# Supervised Training
+# ------------------------------------------
+
+supervised:
+  enabled: true
+
+  epochs: 3
+  batch_size: 1
+  gradient_accumulation_steps: 8
+
+  learning_rate: 0.00002
+  weight_decay: 0.01
+
+  warmup_ratio: 0.1
+  max_grad_norm: 1.0
+
+  fp16: false
+  bf16: false
+
+  gradient_checkpointing: true
+
+# ------------------------------------------
+# Reinforcement Learning Training
+# ------------------------------------------
+
+reinforcement_learning:
+  enabled: true
+
+  episodes: 1000
+  batch_size: 4
+
+  learning_rate: 0.0001
+  gamma: 0.99
+
+  update_frequency: 4
+  max_steps_per_episode: 100
+
+  gradient_clipping: true
+  max_grad_norm: 1.0
+
+# ------------------------------------------
+# Multi-Agent Training
+# ------------------------------------------
+
+multi_agent:
+  enabled: true
+
+  training_order:
+    - agent1
+    - agent2
+    - agent3
+
+  sequential_training: true
+  joint_training: true
+
+  shared_reward: true
+  backward_feedback: true
+
+# ------------------------------------------
+# Optimizer
+# ------------------------------------------
+
+optimizer:
+  name: "AdamW"
+
+  learning_rate: 0.00002
+  weight_decay: 0.01
+
+  beta1: 0.9
+  beta2: 0.999
+  epsilon: 0.00000001
+
+# ------------------------------------------
+# Learning Rate Scheduler
+# ------------------------------------------
+
+scheduler:
+  name: "linear"
+
+  warmup_steps: 100
+  use_scheduler: true
+
+# ------------------------------------------
+# Evaluation During Training
+# ------------------------------------------
+
+evaluation:
+  enabled: true
+
+  evaluation_strategy: "epoch"
+
+  metrics:
+    - rouge
+    - bertscore
+    - factuality
+    - coverage
+    - redundancy
+
+  save_best_model: true
+  metric_for_best_model: "rougeL"
+
+# ------------------------------------------
+# Checkpoint Management
+# ------------------------------------------
+
+checkpoint:
+  save_enabled: true
+
+  save_dir: "checkpoints"
+  save_strategy: "epoch"
+
+  save_total_limit: 3
+  save_optimizer_state: true
+
+  resume_from_checkpoint: false
+
+# ------------------------------------------
+# Logging
+# ------------------------------------------
+
+logging:
+  enabled: true
+
+  log_dir: "outputs/logs"
+
+  log_level: "INFO"
+
+  tensorboard: true
+  log_steps: 10
+
+# ------------------------------------------
+# Early St

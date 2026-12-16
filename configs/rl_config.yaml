@@ -1,0 +1,139 @@
+# ==========================================
+# SAGE-MDS - Reinforcement Learning Config
+# ==========================================
+
+reinforcement_learning:
+
+  enabled: true
+
+  algorithm: "actor_critic"
+
+  # ----------------------------------------
+  # General RL Parameters
+  # ----------------------------------------
+
+  general:
+    learning_rate: 0.0003
+    gamma: 0.99
+    max_episodes: 1000
+    max_steps_per_episode: 100
+    batch_size: 8
+    random_seed: 42
+
+  # ----------------------------------------
+  # Actor-Critic Parameters
+  # ----------------------------------------
+
+  actor_critic:
+    actor_learning_rate: 0.0003
+    critic_learning_rate: 0.0005
+
+    hidden_dimension: 256
+
+    discount_factor: 0.99
+    entropy_coefficient: 0.01
+    value_loss_coefficient: 0.5
+
+    gradient_clipping: true
+    max_gradient_norm: 1.0
+
+  # ----------------------------------------
+  # Experience Buffer
+  # ----------------------------------------
+
+  experience_buffer:
+    enabled: true
+    capacity: 10000
+    batch_size: 8
+    shuffle: true
+
+  # ----------------------------------------
+  # Agent 1: Hamilton Packing RL
+  # ----------------------------------------
+
+  agent1:
+    enabled: true
+
+    learning_rate: 0.0003
+
+    reward:
+      coverage_weight: 0.5
+      redundancy_weight: 0.3
+      compression_weight: 0.2
+
+    actions:
+      selection_strategy: "policy_based"
+
+  # ----------------------------------------
+  # Agent 2: Cross-Document RL
+  # ----------------------------------------
+
+  agent2:
+    enabled: true
+
+    learning_rate: 0.0003
+
+    reward:
+      consistency_weight: 0.4
+      entity_alignment_weight: 0.3
+      contradiction_weight: 0.3
+
+  # ----------------------------------------
+  # Agent 3: Faithful Generator RL
+  # ----------------------------------------
+
+  agent3:
+    enabled: true
+
+    learning_rate: 0.0001
+
+    reward:
+      rouge_weight: 0.4
+      bertscore_weight: 0.3
+      factuality_weight: 0.3
+
+    generation:
+      max_length: 256
+      num_beams: 4
+
+  # ----------------------------------------
+  # Shared Reward Configuration
+  # ----------------------------------------
+
+  shared_reward:
+    enabled: true
+
+    metrics:
+      - rouge
+      - bertscore
+
+    rouge_weight: 0.5
+    bertscore_weight: 0.5
+
+    normalize_rewards: true
+    reward_clipping: true
+
+    min_reward: -1.0
+    max_reward: 1.0
+
+  # ----------------------------------------
+  # Multi-Agent Feedback
+  # ----------------------------------------
+
+  coordination:
+    shared_feedback: true
+    backward_reward_propagation: true
+    update_all_agents: true
+
+  # ----------------------------------------
+  # Training Stability
+  # ----------------------------------------
+
+  stability:
+    early_stopping: true
+    patience: 10
+
+    save_best_policy: true
+    save_interval: 10
+
+    use_gradient_clipping: true
